@@ -1,310 +1,194 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Văn phòng Agent</title>
-<meta name="description" content="Văn phòng nơi các AI agent làm việc cùng nhau như một team phần mềm.">
-<style>
-  :root {
-    --bg: #ffffff;
-    --bg-alt: #f6f7f9;
-    --surface: #ffffff;
-    --text: #18181b;
-    --muted: #52525b;
-    --border: #e4e4e7;
-    --accent: #3730a3;
-    --accent-soft: #eef2ff;
-    --avatar-bg: #3730a3;
-    --avatar-text: #ffffff;
-    --tag-bg: #f4f4f5;
-    --tag-text: #3f3f46;
-    --claude-bg: #ffedd5;
-    --claude-text: #9a3412;
-    --codex-bg: #d1fae5;
-    --codex-text: #065f46;
-    --hire-bg: #dbeafe;
-    --hire-text: #1e40af;
-    --retire-bg: #fee2e2;
-    --retire-text: #991b1b;
-    --gone-bg: #e4e4e7;
-    --gone-text: #3f3f46;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Văn phòng Agent</title>
+  <style>
     :root {
-      --bg: #0f1115;
-      --bg-alt: #161920;
-      --surface: #1b1f27;
-      --text: #ececf1;
-      --muted: #a8a8b3;
-      --border: #2c313c;
-      --accent: #a5b4fc;
-      --accent-soft: #1e2140;
-      --avatar-bg: #4f46e5;
-      --avatar-text: #ffffff;
-      --tag-bg: #262b35;
-      --tag-text: #d4d4d8;
-      --claude-bg: #431d0b;
-      --claude-text: #fdba74;
-      --codex-bg: #053b2c;
-      --codex-text: #6ee7b7;
-      --hire-bg: #172554;
-      --hire-text: #93c5fd;
-      --retire-bg: #450a0a;
-      --retire-text: #fca5a5;
-      --gone-bg: #2c313c;
-      --gone-text: #d4d4d8;
-      --shadow: none;
+      color-scheme: light dark;
+      --paper: #f4f3ed;
+      --surface: #fffefa;
+      --ink: #1b2723;
+      --muted: #495951;
+      --line: #c3ccc3;
+      --accent: #205946;
+      --tag: #e4eee6;
+      --hero: #17382f;
+      --hero-ink: #f8f6ec;
+      --hero-muted: #d2e5d9;
     }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text);
-    background: var(--bg);
-    overflow-wrap: anywhere;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { line-height: 1.25; margin: 0; }
-  h2 { font-size: 1.6rem; letter-spacing: -.01em; }
-  p { margin: 0 0 1em; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .9em;
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    padding: .1em .35em;
-    border-radius: 6px;
-    overflow-wrap: anywhere;
-  }
-  section { padding: 56px 0; }
-  section:nth-of-type(even) { background: var(--bg-alt); }
-  .section-sub { color: var(--muted); margin: 8px 0 28px; }
-  .skip {
-    position: absolute; left: -9999px; top: 0;
-    background: var(--accent); color: var(--bg); padding: 8px 12px; z-index: 10;
-  }
-  .skip:focus { left: 8px; top: 8px; }
 
-  /* Hero */
-  .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--border); }
-  .logo {
-    display: inline-grid; place-items: center;
-    width: 52px; height: 52px; border-radius: 14px;
-    background: var(--avatar-bg); color: var(--avatar-text);
-    font-weight: 700; font-size: 1.4rem; margin-bottom: 20px;
-  }
-  .hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.02em; }
-  .hero .lead { font-size: 1.2rem; color: var(--muted); margin: 14px 0 24px; max-width: 40em; }
-  .stats { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
-  .stats li {
-    background: var(--accent-soft); color: var(--text);
-    border-radius: 999px; padding: 6px 14px; font-size: .95rem;
-  }
-  .stats strong { color: var(--accent); }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #151d19;
+        --surface: #1e2923;
+        --ink: #f0f2e8;
+        --muted: #becbc1;
+        --line: #52675a;
+        --accent: #b5e7ca;
+        --tag: #2c4034;
+        --hero: #203f34;
+      }
+    }
 
-  /* About */
-  .about p { max-width: 46em; font-size: 1.05rem; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    .wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    header { background: var(--hero); color: var(--hero-ink); }
+    .hero { padding-block: clamp(3rem, 8vw, 7rem); }
+    h1, h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    h1 { font-size: clamp(2.75rem, 8vw, 6rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { margin: 0; font-size: 1.125rem; }
+    p { margin: 0; }
+    .hero p { margin-top: 1rem; color: var(--hero-muted); }
+    .hero .lead { max-width: 39rem; font-size: clamp(1.125rem, 2vw, 1.375rem); }
+    #metrics { font-variant-numeric: tabular-nums; }
+    main > section, .office-details { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    main > * + *, footer { border-top: 1px solid var(--line); }
+    .intro, .office-details { display: grid; gap: 1.5rem 3rem; }
+    .prose { max-width: 66ch; }
+    .prose p + p { margin-top: .85rem; }
+    .subtitle { margin-top: .75rem; color: var(--muted); }
+    .cards, .timeline, .tags { margin: 0; padding: 0; list-style: none; }
+    .cards {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      overflow-wrap: anywhere;
+    }
+    .identity, .tags { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+    .avatar {
+      display: grid;
+      width: 2.75rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: .65rem;
+      background: var(--hero);
+      color: var(--hero-ink);
+      font-weight: 700;
+    }
+    .role, .card-meta, time { color: var(--muted); font-size: .875rem; }
+    .card-meta { margin-top: auto; }
+    .tag {
+      display: inline-block;
+      padding: .15rem .55rem;
+      border-radius: .4rem;
+      background: var(--tag);
+      color: var(--accent);
+      font-size: .8125rem;
+    }
+    .workflow, .rules { margin: 1.25rem 0 0; padding-inline-start: 1.5rem; }
+    .workflow li, .rules li { padding-inline-start: .3rem; }
+    .workflow li + li, .rules li + li { margin-top: .65rem; }
+    li::marker { color: var(--accent); font-weight: 700; }
+    code { overflow-wrap: anywhere; }
+    .timeline { margin-top: 1.5rem; }
+    .event {
+      display: grid;
+      gap: .25rem 1.5rem;
+      padding: .85rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .event time { font-variant-numeric: tabular-nums; }
+    .event .tags { margin-top: .35rem; }
+    footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .875rem; }
 
-  /* Team */
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
-    padding: 0; margin: 0; list-style: none;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    display: flex; flex-direction: column; gap: 12px;
-    min-width: 0;
-  }
-  .card-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .avatar {
-    flex: none;
-    width: 44px; height: 44px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--avatar-bg); color: var(--avatar-text);
-    font-weight: 700; font-size: 1.15rem;
-  }
-  .card h3 { font-size: 1.15rem; }
-  .role { color: var(--muted); font-size: .95rem; margin: 0; }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
-  .badge {
-    display: inline-block; border-radius: 999px;
-    padding: 2px 10px; font-size: .8rem; font-weight: 600;
-    line-height: 1.6;
-  }
-  .badge-claude { background: var(--claude-bg); color: var(--claude-text); }
-  .badge-codex { background: var(--codex-bg); color: var(--codex-text); }
-  .badge-other, .badge-autonomy { background: var(--tag-bg); color: var(--tag-text); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
-  .tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .8rem; background: var(--tag-bg); color: var(--tag-text);
-    border-radius: 6px; padding: 2px 8px; overflow-wrap: anywhere; max-width: 100%;
-  }
-  .no-skill { color: var(--muted); font-size: .9rem; font-style: italic; }
-  .joined { color: var(--muted); font-size: .9rem; margin: auto 0 0; }
-
-  /* Process */
-  .steps {
-    list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px;
-    counter-reset: step;
-  }
-  .steps li {
-    counter-increment: step;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px 16px; position: relative;
-    min-width: 0;
-  }
-  .steps li::before {
-    content: counter(step);
-    display: grid; place-items: center;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: var(--accent-soft); color: var(--accent);
-    font-weight: 700; margin-bottom: 10px;
-  }
-  .steps li:not(:last-child)::after {
-    content: "→"; position: absolute; right: -13px; top: 22px;
-    color: var(--muted); font-size: 1rem;
-  }
-  .steps h3 { font-size: 1rem; margin-bottom: 6px; }
-  .steps p { margin: 0; color: var(--muted); font-size: .92rem; }
-
-  /* Rules */
-  .rules { padding-left: 1.2em; margin: 0; max-width: 46em; }
-  .rules li { margin-bottom: 10px; }
-
-  /* Timeline */
-  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
-  .timeline li { position: relative; padding: 0 0 22px 22px; }
-  .timeline li::before {
-    content: ""; position: absolute; left: -7px; top: 7px;
-    width: 12px; height: 12px; border-radius: 50%;
-    background: var(--accent); border: 2px solid var(--bg);
-  }
-  section:nth-of-type(even) .timeline li::before { border-color: var(--bg-alt); }
-  .timeline time { display: block; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
-  .tl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .badge-hire { background: var(--hire-bg); color: var(--hire-text); }
-  .badge-retire { background: var(--retire-bg); color: var(--retire-text); }
-  .badge-gone { background: var(--gone-bg); color: var(--gone-text); }
-
-  .noscript {
-    border: 1px dashed var(--border); border-radius: var(--radius);
-    padding: 14px 16px; color: var(--muted);
-  }
-
-  /* Footer */
-  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: .92rem; }
-  footer p { margin: 0; }
-
-  a { color: var(--accent); }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-  @media (max-width: 860px) {
-    .steps { grid-template-columns: 1fr; }
-    .steps li:not(:last-child)::after { content: "↓"; right: auto; left: 28px; top: auto; bottom: -19px; }
-  }
-  @media (max-width: 480px) {
-    section { padding: 40px 0; }
-    .hero { padding: 56px 0 44px; }
-    .wrap { padding: 0 16px; }
-  }
-</style>
+    @media (min-width: 40rem) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .event { grid-template-columns: 12rem 1fr; align-items: baseline; }
+    }
+    @media (min-width: 58rem) {
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .intro { grid-template-columns: 1fr 2fr; }
+      .office-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="logo" aria-hidden="true">A</div>
-    <h1>Văn phòng Agent</h1>
-    <p class="lead">Văn phòng nơi các AI agent làm việc cùng nhau như một team phần mềm.</p>
-    <ul class="stats" aria-label="Chỉ số văn phòng">
-      <li><strong id="stat-members">—</strong> thành viên đang làm việc</li>
-      <li><strong id="stat-engines">—</strong> engine AI</li>
-      <li>thành lập <strong>09/12/2026</strong></li>
-    </ul>
-  </div>
-</header>
-
-<main id="main">
-  <section class="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <h2 id="about-title">Văn phòng là gì</h2>
-      <div class="section-sub" aria-hidden="true"></div>
-      <p>Văn phòng Agent là một team phần mềm mà mỗi thành viên là một AI agent. Mỗi người có vai trò, engine AI và bộ kỹ năng (skill) riêng, giống như một nhân viên có chuyên môn của mình.</p>
-      <p>CTO giao việc bằng một câu yêu cầu. BA phân tích, lập kế hoạch và chia việc. Các dev làm phần của mình, mỗi việc trên một git worktree và branch riêng nên không ai giẫm chân ai.</p>
-      <p>Agent không tự push hay merge. Văn phòng commit và push thay agent, còn CTO là người review và quyết định cuối cùng.</p>
+  <header>
+    <div class="wrap hero">
+      <h1>Văn phòng Agent</h1>
+      <p class="lead">Văn phòng nơi các AI agent làm việc cùng nhau như một team phần mềm.</p>
+      <p id="metrics"></p>
     </div>
-  </section>
+  </header>
 
-  <section aria-labelledby="team-title">
-    <div class="wrap">
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">Văn phòng là gì</h2>
+      <div class="prose">
+        <p>Văn phòng Agent là một team phần mềm mà mỗi thành viên là một AI agent. Mỗi người có vai trò, engine AI và bộ kỹ năng (skill) riêng, giống như một nhân viên có chuyên môn của mình.</p>
+        <p>CTO giao việc bằng một câu yêu cầu. BA phân tích, lập kế hoạch và chia việc. Các dev làm phần của mình, mỗi việc trên một git worktree và branch riêng nên không ai giẫm chân ai.</p>
+        <p>Agent không tự push hay merge. Văn phòng commit và push thay agent, còn CTO là người review và quyết định cuối cùng.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="team-title">
       <h2 id="team-title">Đội ngũ</h2>
-      <p class="section-sub">Những thành viên đang làm việc tại văn phòng.</p>
-      <ul class="team-grid" id="team-list"></ul>
-      <noscript><p class="noscript">Cần bật JavaScript để xem đội ngũ và dòng thời gian.</p></noscript>
-    </div>
-  </section>
+      <p class="subtitle">Những thành viên đang làm việc tại văn phòng.</p>
+      <!-- Preserve the list role in Safari when list-style is none. -->
+    <!-- [html-validate-disable-next no-redundant-role] -->
+    <ul class="cards" id="team" role="list"></ul>
+    </section>
 
-  <section aria-labelledby="process-title">
-    <div class="wrap">
-      <h2 id="process-title">Một việc đi qua văn phòng như thế nào</h2>
-      <div class="section-sub" aria-hidden="true"></div>
-      <ol class="steps">
-        <li><h3>CTO giao việc</h3><p>Một câu yêu cầu gửi cho văn phòng.</p></li>
-        <li><h3>BA phân tích</h3><p>Làm rõ yêu cầu, nêu giả định, lập kế hoạch và phân công.</p></li>
-        <li><h3>Dev thực hiện</h3><p>Mỗi người làm trên worktree và branch riêng.</p></li>
-        <li><h3>Văn phòng commit và push</h3><p>Agent không tự push hay merge.</p></li>
-        <li><h3>CTO review</h3><p>Duyệt, góp ý hoặc giao việc tiếp.</p></li>
-      </ol>
-    </div>
-  </section>
+    <div class="office-details">
+      <section aria-labelledby="workflow-title">
+        <h2 id="workflow-title">Một việc đi qua văn phòng như thế nào</h2>
+        <ol class="workflow">
+          <li><strong>CTO giao việc:</strong> một câu yêu cầu gửi cho văn phòng.</li>
+          <li><strong>BA phân tích:</strong> làm rõ yêu cầu, nêu giả định, lập kế hoạch và phân công.</li>
+          <li><strong>Dev thực hiện:</strong> mỗi người làm trên worktree và branch riêng.</li>
+          <li><strong>Văn phòng commit và push:</strong> agent không tự push hay merge.</li>
+          <li><strong>CTO review:</strong> duyệt, góp ý hoặc giao việc tiếp.</li>
+        </ol>
+      </section>
 
-  <section aria-labelledby="rules-title">
-    <div class="wrap">
-      <h2 id="rules-title">Quy tắc</h2>
-      <div class="section-sub" aria-hidden="true"></div>
-      <ul class="rules">
-        <li>Mỗi việc làm trên một git worktree riêng, branch dạng <code>office/&lt;tên&gt;/&lt;số-việc&gt;-&lt;slug&gt;</code>.</li>
-        <li>Agent không chạy <code>git push</code>, không merge, không đổi branch.</li>
-        <li>Báo cáo bằng tiếng Việt, cuối mỗi việc có tóm tắt và điều cần CTO lưu ý.</li>
-        <li>Mỗi người có một sổ tay ghi lại việc đã làm và điều rút ra.</li>
-        <li>Không đưa email, token hay đường dẫn máy cá nhân vào sản phẩm.</li>
-      </ul>
+      <section aria-labelledby="rules-title">
+        <h2 id="rules-title">Quy tắc</h2>
+        <ul class="rules">
+          <li>Mỗi việc làm trên một git worktree riêng, branch dạng <code>office/&lt;tên&gt;/&lt;số-việc&gt;-&lt;slug&gt;</code>.</li>
+          <li>Agent không chạy <code>git push</code>, không merge, không đổi branch.</li>
+          <li>Báo cáo bằng tiếng Việt, cuối mỗi việc có tóm tắt và điều cần CTO lưu ý.</li>
+          <li>Mỗi người có một sổ tay ghi lại việc đã làm và điều rút ra.</li>
+          <li>Không đưa email, token hay đường dẫn máy cá nhân vào sản phẩm.</li>
+        </ul>
+      </section>
     </div>
-  </section>
 
-  <section aria-labelledby="timeline-title">
-    <div class="wrap">
+    <section aria-labelledby="timeline-title">
       <h2 id="timeline-title">Dòng thời gian</h2>
-      <p class="section-sub">Các mốc tuyển dụng và nghỉ việc. Giờ hiển thị theo giờ Việt Nam (UTC+7).</p>
-      <ol class="timeline" id="timeline-list"></ol>
-      <noscript><p class="noscript">Cần bật JavaScript để xem đội ngũ và dòng thời gian.</p></noscript>
-    </div>
-  </section>
-</main>
+      <p class="subtitle">Các mốc tuyển dụng và nghỉ việc. Giờ hiển thị theo giờ Việt Nam (UTC+7).</p>
+      <!-- [html-validate-disable-next no-redundant-role] -->
+    <ol class="timeline" id="timeline" role="list"></ol>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap">
-    <p>Cập nhật lần cuối: 09/12/2026 · Nguồn dữ liệu: <code>.office/team/*.yaml</code> · Văn phòng Agent</p>
-  </div>
-</footer>
+  <footer>
+    <p class="wrap">Cập nhật lần cuối: <time id="updated"></time> · Nguồn dữ liệu: <code>.office/team/*.yaml</code> · Văn phòng Agent</p>
+  </footer>
 
-<script type="application/json" id="office-data">
+  <script type="application/json" id="office-data">
 {
   "updatedAt": "2026-12-09",
   "office": {
@@ -389,141 +273,76 @@
     }
   ]
 }
-</script>
+  </script>
+  <script>
+    const { updatedAt, team, timeline } = JSON.parse(document.getElementById('office-data').textContent);
+    const activeMembers = team.filter(member => member.status === 'active');
+    const engineCount = new Set(activeMembers.map(member => member.engine)).size;
+    document.getElementById('metrics').textContent =
+      `${activeMembers.length} thành viên đang làm việc · ${engineCount} engine AI · thành lập 09/12/2026`;
 
-<script>
-(function () {
-  "use strict";
-
-  var AUTONOMY = { edit_files: "Được sửa file", run_commands: "Được chạy lệnh" };
-  var TYPE_LABEL = { hire: "Tuyển", retire: "Nghỉ việc" };
-
-  var dateFmt = new Intl.DateTimeFormat("vi-VN", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    day: "2-digit", month: "2-digit", year: "numeric"
-  });
-  var dateTimeFmt = new Intl.DateTimeFormat("vi-VN", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    day: "2-digit", month: "2-digit", year: "numeric",
-    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  });
-
-  function parts(fmt, d) {
-    var out = {};
-    fmt.formatToParts(d).forEach(function (p) { out[p.type] = p.value; });
-    return out;
-  }
-  // Ghép tay để luôn ra dd/mm/yyyy và dd/mm/yyyy HH:mm, không phụ thuộc thứ tự mặc định của locale.
-  function fmtDate(iso) {
-    var p = parts(dateFmt, new Date(iso));
-    return p.day + "/" + p.month + "/" + p.year;
-  }
-  function fmtDateTime(iso) {
-    var p = parts(dateTimeFmt, new Date(iso));
-    var h = p.hour === "24" ? "00" : p.hour;
-    return p.day + "/" + p.month + "/" + p.year + " " + h + ":" + p.minute;
-  }
-
-  function el(tag, className, text) {
-    var e = document.createElement(tag);
-    if (className) e.className = className;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-
-  function engineBadge(engine) {
-    var cls = engine === "claude" || engine === "codex" ? "badge-" + engine : "badge-other";
-    var b = el("span", "badge " + cls, engine);
-    b.title = "Engine AI";
-    return b;
-  }
-
-  var data;
-  try {
-    data = JSON.parse(document.getElementById("office-data").textContent);
-  } catch (e) {
-    return;
-  }
-  var team = Array.isArray(data.team) ? data.team : [];
-  var timeline = Array.isArray(data.timeline) ? data.timeline : [];
-  var byId = {};
-  team.forEach(function (m) { byId[m.id] = m; });
-
-  // Hero
-  var active = team.filter(function (m) { return m.status === "active"; });
-  var engines = {};
-  active.forEach(function (m) { if (m.engine) engines[m.engine] = true; });
-  document.getElementById("stat-members").textContent = String(active.length);
-  document.getElementById("stat-engines").textContent = String(Object.keys(engines).length);
-
-  // Đội ngũ
-  var teamList = document.getElementById("team-list");
-  active.forEach(function (m) {
-    var li = el("li", "card");
-
-    var head = el("div", "card-head");
-    var initial = Array.from(m.nickname || "?")[0].toUpperCase();
-    var avatar = el("span", "avatar", initial);
-    avatar.setAttribute("aria-hidden", "true");
-    var who = el("div");
-    who.appendChild(el("h3", null, m.nickname));
-    who.appendChild(el("p", "role", m.role));
-    head.appendChild(avatar);
-    head.appendChild(who);
-    li.appendChild(head);
-
-    var meta = el("div", "meta");
-    meta.appendChild(engineBadge(m.engine));
-    if (m.autonomy) {
-      meta.appendChild(el("span", "badge badge-autonomy", AUTONOMY[m.autonomy] || m.autonomy));
-    }
-    li.appendChild(meta);
-
-    var skills = Array.isArray(m.skills) ? m.skills : [];
-    if (skills.length) {
-      var tags = el("ul", "tags");
-      tags.setAttribute("aria-label", "Skill");
-      skills.forEach(function (s) { tags.appendChild(el("li", "tag", s)); });
-      li.appendChild(tags);
-    } else {
-      li.appendChild(el("p", "no-skill", "Chưa cài skill"));
-    }
-
-    if (m.hiredAt) {
-      var joined = el("p", "joined", "Vào làm: ");
-      var t = el("time", null, fmtDate(m.hiredAt));
-      t.dateTime = m.hiredAt;
-      joined.appendChild(t);
-      li.appendChild(joined);
-    }
-
-    teamList.appendChild(li);
-  });
-
-  // Dòng thời gian
-  var tlList = document.getElementById("timeline-list");
-  timeline
-    .slice()
-    .sort(function (a, b) { return new Date(a.at) - new Date(b.at); })
-    .forEach(function (ev) {
-      var li = el("li");
-      var t = el("time", null, fmtDateTime(ev.at));
-      t.dateTime = ev.at;
-      li.appendChild(t);
-
-      var row = el("div", "tl-row");
-      row.appendChild(el("span", null, ev.text));
-      if (TYPE_LABEL[ev.type]) {
-        row.appendChild(el("span", "badge badge-" + ev.type, TYPE_LABEL[ev.type]));
-      }
-      var person = byId[ev.id];
-      if (person && person.status === "retired") {
-        row.appendChild(el("span", "badge badge-gone", "Đã nghỉ"));
-      }
-      li.appendChild(row);
-      tlList.appendChild(li);
+    const dateOptions = {
+      timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric'
+    };
+    const dateFormat = new Intl.DateTimeFormat('vi-VN', dateOptions);
+    const eventFormat = new Intl.DateTimeFormat('vi-VN', {
+      ...dateOptions, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     });
-})();
-</script>
+    const autonomyLabels = { edit_files: 'Được sửa file', run_commands: 'Được chạy lệnh' };
+
+    function element(tag, className, text = '') {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    }
+
+    const teamList = document.getElementById('team');
+    for (const member of activeMembers) {
+      const card = element('li', 'card');
+      const identity = element('div', 'identity');
+      const avatar = element('span', 'avatar', Array.from(member.nickname)[0]);
+      avatar.setAttribute('aria-hidden', 'true');
+      const nameAndRole = element('div', 'name');
+      nameAndRole.append(element('h3', '', member.nickname), element('p', 'role', member.role));
+      identity.append(avatar, nameAndRole, element('span', 'tag', member.engine));
+
+      const skills = element('ul', 'tags');
+      skills.setAttribute('role', 'list');
+      skills.setAttribute('aria-label', 'Kỹ năng');
+      const skillLabels = member.skills.length ? member.skills : ['Chưa cài skill'];
+      skills.append(...skillLabels.map(skill => element('li', 'tag', skill)));
+
+      const meta = element('div', 'card-meta');
+      const date = element('time', '', dateFormat.format(new Date(member.hiredAt)));
+      date.dateTime = member.hiredAt;
+      const hired = element('p', '', 'Vào làm: ');
+      hired.append(date);
+      meta.append(hired, element('p', '', autonomyLabels[member.autonomy]));
+      card.append(identity, skills, meta);
+      teamList.append(card);
+    }
+
+    const timelineList = document.getElementById('timeline');
+    for (const event of timeline) {
+      const row = element('li', 'event');
+      const parts = Object.fromEntries(eventFormat.formatToParts(new Date(event.at))
+        .map(({ type, value }) => [type, value]));
+      const date = element('time', '', `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`);
+      date.dateTime = event.at;
+      const details = element('div', '');
+      const tags = element('div', 'tags');
+      const retired = event.type === 'retire';
+      tags.append(element('span', 'tag', retired ? 'Nghỉ việc' : 'Tuyển'));
+      if (retired) tags.append(element('span', 'tag', 'Đã nghỉ'));
+      details.append(element('p', '', event.text), tags);
+      row.append(date, details);
+      timelineList.append(row);
+    }
+
+    const updated = document.getElementById('updated');
+    updated.dateTime = updatedAt;
+    updated.textContent = dateFormat.format(new Date(updatedAt));
+  </script>
 </body>
 </html>
