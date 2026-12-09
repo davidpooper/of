@@ -125,3 +125,14 @@ Nếu đến lượt mà dev chưa nhận việc, Anna **báo CTO chờ**, khôn
 - (b) Giữ file làm bản nháp tham khảo. Sói được toàn quyền viết lại, và sau khi Sói nhận thì file được tính là của Sói.
 
 Anna chưa xoá file vì đây là quyết định của CTO.
+
+### Cập nhật 09/12/2026 (việc #8)
+
+CTO đã xác nhận các thay đổi ở mục này và chọn phương án **(a)**. Sói ghi đè `office.html` bằng bản tự viết mới, Anna không tự xoá file. Đầu vào chi tiết cho từng dev nằm ở `docs/office-intro/giao-viec.md`.
+
+| Task | Người làm | Trạng thái |
+|---|---|---|
+| T2' | Chung | Đã chuyển đầu vào, chờ Chung nhận |
+| T3' | Sói | Đã chuyển đầu vào, chờ Sói nhận |
+| T4' | Chung | Chờ T3' |
+| T5' | Anna | Chờ T4' |
