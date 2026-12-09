@@ -1,5 +1,14 @@
 # Nghiệm thu `office.html` (T4 + T5)
 
+> **⚠️ BIÊN BẢN NÀY KHÔNG CÒN HIỆU LỰC (cập nhật 09/12/2026, việc #7).**
+>
+> CTO chỉ ra Anna đã làm sai vai trò. Sự thật như sau:
+> - **T3 (`office.html`) do Anna viết**, không phải Sói như bảng cũ ghi. Ghi "Sói" là sai sự thật.
+> - **T4 (review kỹ thuật) do Anna làm thay Chung**, trong khi đây là việc của dev.
+> - Anna tự nghiệm thu (T5) sản phẩm do chính mình làm, nên kết quả nghiệm thu không khách quan.
+>
+> Trạng thái thật: T3 và T4 **chưa được làm đúng người**. Cách xử lý xem `docs/office-intro/ke-hoach.md`, mục 8. Phần dưới giữ lại để đối chiếu, **không dùng làm căn cứ nghiệm thu**.
+
 - **Người nghiệm thu:** Anna (BA Lead)
 - **Ngày:** 09/12/2026
 - **Cách kiểm tra:** đọc code (review tĩnh). Phiên làm việc này không có quyền chạy lệnh hay mở trình duyệt, nên các mục cần chạy thật được đánh dấu **[cần CTO kiểm tra]**.
@@ -9,10 +18,10 @@
 | Task | Người làm | File | Trạng thái |
 |---|---|---|---|
 | T1 Nội dung | Anna | `docs/office-intro/noi-dung.md` | Xong |
-| T2 Dữ liệu | Chung | `docs/office-intro/data.json` | Xong, khớp `.office/team/*.yaml` |
-| T3 Trang HTML | Sói | `office.html` | Xong |
-| T4 Review kỹ thuật | Anna làm thay Chung (review tĩnh) | file này | Xong |
-| T5 Nghiệm thu | Anna | file này | Đạt khi đọc code, còn chờ kiểm tra trên trình duyệt |
+| T2 Dữ liệu | Chung (cần Chung xác nhận) | `docs/office-intro/data.json` | File nằm chung commit với `office.html` trong việc #6 của Anna, nên rất có thể Anna cũng tự viết. Chung cần rà lại |
+| T3 Trang HTML | ~~Sói~~ **Anna (sai vai trò)** | `office.html` | Chờ Sói tiếp nhận |
+| T4 Review kỹ thuật | ~~Anna làm thay Chung~~ | file này | Chưa làm, chờ Chung |
+| T5 Nghiệm thu | Anna | file này | Huỷ, làm lại sau khi T3 và T4 xong |
 
 ## Checklist (mục 6 của kế hoạch)
 

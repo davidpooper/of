@@ -96,3 +96,32 @@ Nhân sự tính đến 09/12/2026:
 2. Trang chỉ dùng **nội bộ** hay sẽ công khai (G1)?
 3. Có muốn làm luôn **script tự sinh dữ liệu** (mục Mở rộng) không?
 4. Có tông màu hoặc phong cách anh thích không? Nếu không, Sói tự chọn phong cách tối giản, hiện đại.
+
+## 8. Điều chỉnh sau phản hồi của CTO (09/12/2026, việc #7)
+
+**Sai sót:** ở việc #6, Anna tự viết `office.html` (việc của Sói), tự review kỹ thuật (việc của Chung) rồi tự nghiệm thu. Biên bản `nghiem-thu.md` còn ghi sai người làm T3. Biên bản đó đã bị đánh dấu không còn hiệu lực.
+
+**Ranh giới vai trò từ nay:**
+
+| Vai trò | Làm | Không làm |
+|---|---|---|
+| BA (Anna) | Phân tích yêu cầu, spec, nội dung chữ, tiêu chí nghiệm thu, điều phối, nghiệm thu theo góc nhìn nghiệp vụ | Viết HTML/CSS/JS hay code nói chung, review kỹ thuật |
+| Dev Frontend (Sói) | T3: dựng và sở hữu `office.html` | — |
+| Dev Backend (Chung) | T2: dữ liệu. T4: review kỹ thuật | — |
+
+Nếu đến lượt mà dev chưa nhận việc, Anna **báo CTO chờ**, không tự làm thay.
+
+### Giao việc lại
+
+| Task | Người làm | Đầu vào | Đầu ra | Trạng thái |
+|---|---|---|---|---|
+| T2' | **Chung** | `.office/team/*.yaml`, git log | Xác nhận hoặc sửa `docs/office-intro/data.json` | Chờ CTO giao |
+| T3' | **Sói** | Mục 3, 4, 6 của file này; `noi-dung.md`; `data.json` | `office.html` do Sói làm và chịu trách nhiệm | Chờ CTO giao |
+| T4' | **Chung** | `office.html` của Sói | Review kỹ thuật (HTML hợp lệ, không request ngoài, dung lượng, không lộ thông tin nhạy cảm) | Sau T3' |
+| T5' | **Anna** | Kết quả T3', T4' | Biên bản nghiệm thu mới theo checklist mục 6 | Sau T4' |
+
+**Về file `office.html` Anna đã viết (cần CTO quyết):**
+- **(a) Đề xuất:** xoá file, Sói dựng lại từ đầu theo spec. Như vậy sản phẩm thuộc về đúng người và Sói không bị bó bởi code của BA.
+- (b) Giữ file làm bản nháp tham khảo. Sói được toàn quyền viết lại, và sau khi Sói nhận thì file được tính là của Sói.
+
+Anna chưa xoá file vì đây là quyết định của CTO.
