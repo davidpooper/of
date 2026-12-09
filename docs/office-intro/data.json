@@ -1,0 +1,84 @@
+{
+  "updatedAt": "2026-12-09",
+  "office": {
+    "name": "Văn phòng Agent"
+  },
+  "team": [
+    {
+      "id": "anna",
+      "nickname": "Anna",
+      "role": "BA Lead",
+      "engine": "claude",
+      "skills": ["setup-matt-pocock-skills", "research", "find-skills"],
+      "autonomy": "edit_files",
+      "hiredAt": "2026-12-09T07:49:56.162Z",
+      "retiredAt": null,
+      "status": "active"
+    },
+    {
+      "id": "annie",
+      "nickname": "Annie",
+      "role": "BA",
+      "engine": "claude",
+      "skills": ["research"],
+      "autonomy": "edit_files",
+      "hiredAt": "2026-12-09T06:51:07.876Z",
+      "retiredAt": "2026-12-09T07:49:00.669Z",
+      "status": "retired"
+    },
+    {
+      "id": "chung",
+      "nickname": "Chung",
+      "role": "Dev backend",
+      "engine": "claude",
+      "skills": ["setup-matt-pocock-skills"],
+      "autonomy": "edit_files",
+      "hiredAt": "2026-12-09T08:31:00.620Z",
+      "retiredAt": null,
+      "status": "active"
+    },
+    {
+      "id": "soi",
+      "nickname": "Sói",
+      "role": "Dev Frontend",
+      "engine": "codex",
+      "skills": [],
+      "autonomy": "run_commands",
+      "hiredAt": "2026-12-09T08:31:36.591Z",
+      "retiredAt": null,
+      "status": "active"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-09T06:51:07.876Z",
+      "type": "hire",
+      "id": "annie",
+      "text": "Annie (BA) vào làm"
+    },
+    {
+      "at": "2026-12-09T07:49:00.669Z",
+      "type": "retire",
+      "id": "annie",
+      "text": "Annie (BA) nghỉ việc"
+    },
+    {
+      "at": "2026-12-09T07:49:56.162Z",
+      "type": "hire",
+      "id": "anna",
+      "text": "Anna (BA Lead) vào làm"
+    },
+    {
+      "at": "2026-12-09T08:31:00.620Z",
+      "type": "hire",
+      "id": "chung",
+      "text": "Chung (Dev backend) vào làm"
+    },
+    {
+      "at": "2026-12-09T08:31:36.591Z",
+      "type": "hire",
+      "id": "soi",
+      "text": "Sói (Dev Frontend) vào làm"
+    }
+  ]
+}
