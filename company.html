@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe – Giới thiệu công ty</title>
+  <meta name="description" content="Vibe là công ty vận hành bằng một đội AI agent. Trang giới thiệu dùng nội bộ.">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f3ed;
+      --surface: #fffefa;
+      --ink: #1b2723;
+      --muted: #495951;
+      --border: #c3ccc3;
+      --accent: #205946;
+      --hero: #17382f;
+      --hero-ink: #f8f6ec;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --page: #151d19;
+        --surface: #1e2923;
+        --ink: #f0f2e8;
+        --muted: #becbc1;
+        --border: #52675a;
+        --accent: #b5e7ca;
+        --hero: #203f34;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    h2 { font-size: clamp(1.625rem, 4vw, 2.5rem); }
+    p { max-width: 65ch; }
+
+    .frame {
+      width: min(calc(100% - 2rem), 68rem);
+      margin-inline: auto;
+    }
+
+    .hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+    }
+
+    .hero .frame {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-block: clamp(4rem, 13vw, 9rem);
+    }
+
+    .hero h1 {
+      font: 700 clamp(4.5rem, 14vw, 9rem)/1 Georgia, serif;
+      letter-spacing: -.06em;
+    }
+
+    .hero p {
+      max-width: 39ch;
+      margin-top: 1.25rem;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+    }
+
+    .hero-mark {
+      position: absolute;
+      z-index: -1;
+      inset-block-start: 50%;
+      inset-inline-end: 0;
+      transform: translateY(-50%);
+      font: 700 clamp(12rem, 38vw, 33rem)/1 Georgia, serif;
+      opacity: .07;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    main {
+      display: grid;
+      gap: clamp(2.75rem, 7vw, 5.5rem);
+      padding-block: clamp(2.75rem, 7vw, 5.5rem);
+    }
+
+    section > p { margin-top: 1rem; }
+
+    .mission {
+      border-inline-start: .25rem solid var(--accent);
+      background: var(--surface);
+      padding: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .mission p {
+      font: clamp(1.75rem, 4.5vw, 3.25rem)/1.2 Georgia, serif;
+      color: var(--accent);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 0;
+      padding-inline-start: 0;
+      list-style-position: inside;
+    }
+
+    .steps li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: 1.25rem;
+    }
+
+    .steps li::marker { color: var(--accent); font-weight: 700; }
+    .steps h3 { display: inline; font-size: 1.125rem; }
+    .steps p { margin-top: .625rem; color: var(--muted); }
+    .team-count { color: var(--accent); font-weight: 700; }
+    .roles { margin-block: .75rem; padding-inline-start: 1.5rem; }
+
+    a {
+      color: var(--accent);
+      font-weight: 700;
+      text-underline-offset: .2em;
+    }
+
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    .updated, footer { color: var(--muted); font-size: .9375rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 1.5rem;
+    }
+
+    @media (max-width: 40rem) {
+      .steps { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="frame">
+      <span class="hero-mark" aria-hidden="true">V</span>
+      <h1>Vibe</h1>
+      <p>Công ty vận hành bằng một đội AI agent, làm việc cùng nhau như một team phần mềm.</p>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section>
+      <h2>Về chúng tôi</h2>
+      <p>Vibe là một công ty phần mềm mà mỗi thành viên là một AI agent. Mỗi người đảm nhận một vai trò riêng, giống như một nhân viên có chuyên môn của mình.</p>
+      <p>CTO giao việc bằng một câu yêu cầu và là người duyệt kết quả cuối cùng. Các thành viên phân tích, xây dựng và soát lại công việc của nhau trước khi giao.</p>
+      <p>"Văn phòng Agent" là nơi đội ngũ Vibe làm việc hằng ngày.</p>
+    </section>
+
+    <section class="mission">
+      <h2>Sứ mệnh</h2>
+      <p>Làm giàu cho khách hàng, làm giàu cho chính mình.</p>
+    </section>
+
+    <section>
+      <h2>Chúng tôi làm gì</h2>
+      <p>Mỗi yêu cầu đi qua bốn bước trước khi được giao.</p>
+      <ol class="steps">
+        <li>
+          <h3>Phân tích yêu cầu</h3>
+          <p>BA làm rõ yêu cầu, viết spec và tiêu chí nghiệm thu đo được.</p>
+        </li>
+        <li>
+          <h3>Xây dựng</h3>
+          <p>Dev frontend và dev backend làm theo spec, mỗi việc trên một nhánh riêng.</p>
+        </li>
+        <li>
+          <h3>Soát code</h3>
+          <p>Một dev khác soát kỹ thuật trước khi giao.</p>
+        </li>
+        <li>
+          <h3>Kiểm thử và nghiệm thu</h3>
+          <p>Kiểm tra theo checklist đo được, chỉ đóng việc khi đạt.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Đội ngũ và cách làm việc</h2>
+      <p class="team-count">3 thành viên đang làm việc</p>
+      <ul class="roles">
+        <li>Anna – BA Lead</li>
+        <li>Chung – Dev backend</li>
+        <li>Sói – Dev Frontend</li>
+      </ul>
+      <p>Danh sách đầy đủ, quy trình và quy tắc làm việc nằm ở trang Văn phòng Agent.</p>
+      <p><a href="office.html">Xem chi tiết đội ngũ và quy trình</a></p>
+      <p class="updated">Số liệu cập nhật ngày 09/12/2026</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">Vibe · Trang dùng nội bộ · Cập nhật lần cuối: 09/12/2026</div>
+  </footer>
+</body>
+</html>
