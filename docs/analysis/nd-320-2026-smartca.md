@@ -1,32 +1,38 @@
 # Đánh giá tác động của NĐ 320/2026/NĐ-CP đối với dịch vụ SmartCA
 
 - **Người phân tích:** Anna (BA Lead)
-- **Ngày:** 10/12/2026
-- **Trạng thái:** ⛔ **CHƯA HOÀN THÀNH: chưa xác minh được văn bản**
+- **Người đọc:** CTO
+- **Mục đích:** đánh giá tuân thủ và lập báo cáo GAP cho SmartCA (dịch vụ của mình)
+- **Cập nhật:** 10/12/2026 (lần 2)
+- **Trạng thái:** ⛔ **DỪNG: chưa xác minh được văn bản. Phần 1–5 chưa viết, theo chỉ đạo của CTO ("không tìm thấy thì ghi rõ và dừng, không suy đoán").**
+
+## Kết luận (đọc phần này trước)
+
+1. **Chưa có căn cứ để khẳng định NĐ 320/2026/NĐ-CP tồn tại.** Ở lần 2 này, WebSearch và WebFetch vẫn bị hệ thống từ chối ("don't ask mode"), dù CTO đã đồng ý cấp quyền. Vì vậy em không mở được nguồn chính thống nào.
+2. **Tài liệu nội bộ cũng không xác minh được số hiệu này.** Danh mục văn bản của dự án SAM (cập nhật 28/10/2026) ghi NĐ 320/2026 là văn bản *"sửa NĐ 69/2024, theo checklist v1.0"*, đồng thời ghi *"Không tìm thấy trên vanban.chinhphu.vn – cần kiểm tra lại số hiệu"*.
+   Bằng chứng: `/Users/aragorn/Work/si.lineca.smartca-sam/WORKING/30.Reference/20.Technical/Phap-ly/Danh_muc_van_ban.md` (dòng 56). Bản trùng: `/Users/aragorn/Work/PM_Copilot/NĐ-23/References/Danh_muc_van_ban.md`.
+3. **Nếu đúng là văn bản sửa NĐ 69/2024**, thì đó là văn bản về *định danh và xác thực điện tử*, không phải văn bản chính về chữ ký số / dịch vụ tin cậy. Nó chỉ chạm tới SmartCA ở mảng eKYC và xác thực người ký. Đây là thông tin nội bộ, **chưa xác minh**, nên em không dùng làm căn cứ.
+4. **Đề xuất:** (a) cho chạy lại phiên phân tích với quyền web thực sự được bật, hoặc gửi bản PDF; hoặc (b) chuyển phạm vi sang **GAP theo NĐ 23/2025/NĐ-CP** (văn bản chính về chữ ký điện tử và dịch vụ tin cậy). Với NĐ 23/2025, bản PDF chính thức đã có trên máy và đội SAM đã có checklist GAP sẵn, nên làm được ngay mà không cần web (xem mục 6, câu 2).
 
 ## Trạng thái xác minh
 
-Chưa tìm được NĐ 320/2026/NĐ-CP từ nguồn nào. Phiên làm việc ngày 10/12/2026 không có quyền truy cập web: lệnh tìm kiếm và lệnh mở trang tới thuvienphapluat.vn, vanban.chinhphu.vn đều bị từ chối. Repo cũng không có tài liệu nào về văn bản này hay về SmartCA.
+| Nguồn | Kết quả lần 2 (10/12/2026) |
+|---|---|
+| WebSearch "Nghị định 320/2026/NĐ-CP" | Bị từ chối (quyền) |
+| WebFetch thuvienphapluat.vn, vanban.chinhphu.vn, vbpl.vn (trang tìm kiếm theo số hiệu) | Bị từ chối (quyền), không tải được trang nào |
+| Tìm "320/2026" trong toàn bộ `/Users/aragorn/Work` (md, txt, html, tên file) | Chỉ thấy 2 dòng trong 2 bản danh mục nêu ở mục Kết luận. Không có bản PDF hay toàn văn |
+| Thư mục văn bản pháp lý nội bộ `…/si.lineca.smartca-sam/WORKING/30.Reference/20.Technical/Phap-ly/` | Có NĐ 23/2025, NĐ 15/2026, NĐ 69/2024, NĐ 68/2024, NĐ 356/2025, NĐ 331/2026, NĐ 333/2026. **Không có NĐ 320/2026** |
+| Checklist gốc nhắc tới NĐ 320: `…/si.lineca.smartca-sam/WORKING/20.Development/60.QA/10.Checklist/Checklist_nang cap ND_23_v1.0.xlsx` | File xlsx, chưa đọc được trong phiên này. Đây là nơi số hiệu "320/2026" xuất hiện đầu tiên. Cần người viết checklist cho biết lấy số hiệu từ đâu |
 
-Vì vậy, file này **không đưa ra khẳng định pháp lý nào**. Hiện chưa biết:
-- NĐ 320/2026/NĐ-CP có tồn tại không, có thuộc lĩnh vực chữ ký số / dịch vụ tin cậy không;
-- ngày ban hành, ngày hiệu lực, văn bản bị thay thế hoặc sửa đổi;
-- các văn bản liên quan có thể có (Luật Giao dịch điện tử 2023, NĐ 130/2018, NĐ 23/2025, quy định về bảo vệ dữ liệu cá nhân) còn hiệu lực đến ngày 10/12/2026 hay không.
-
-Không có trích dẫn nào được viết theo trí nhớ. Mục 1–5 để trống, chờ có nguồn. Mục 6 viết được ngay vì không cần căn cứ pháp lý.
-
-## Cần gì để hoàn thành (chọn một)
-
-1. Cấp quyền WebSearch/WebFetch cho phiên phân tích. BA sẽ tra vanban.chinhphu.vn, vbpl.vn, congbao.chinhphu.vn, thuvienphapluat.vn, mst.gov.vn, neac.gov.vn.
-2. Hoặc gửi toàn văn NĐ 320/2026 (PDF hoặc link nội bộ). Khi đó nguồn sẽ được ghi là "tài liệu do CTO cung cấp".
+Không có trích dẫn pháp lý nào trong file này được viết theo trí nhớ.
 
 ---
 
 ## 1. Tóm tắt Nghị định
-> ⏳ Chờ xác minh văn bản. Sẽ gồm: phạm vi, đối tượng áp dụng, hiệu lực, văn bản bị thay thế hoặc sửa đổi, mỗi ý có trích điều khoản và link nguồn.
+> ⛔ Dừng. Chưa có văn bản gốc.
 
 ## 2. Bảng đối chiếu điều khoản với SmartCA
-> ⏳ Chờ xác minh văn bản. Khung bảng đã chốt:
+> ⛔ Dừng. Khung bảng giữ nguyên để dùng khi có văn bản:
 
 | Mảng | Điều khoản (nguồn) | Yêu cầu | Tác động tới SmartCA | Mức |
 |---|---|---|---|---|
@@ -40,33 +46,39 @@ Không có trích dẫn nào được viết theo trí nhớ. Mục 1–5 để 
 | Chế tài | — | — | — | — |
 
 ## 3. Khoảng trống so với hiện trạng
-> ⏳ Cần cả văn bản (mục 1–2) lẫn thông tin hiện trạng SmartCA (mục 6). Sẽ chia theo: pháp lý/quy trình, sản phẩm/kỹ thuật, vận hành, khách hàng. Mục nào chưa có hiện trạng sẽ ghi **[Giả định]**.
+> ⛔ Dừng. Chưa có yêu cầu của Nghị định để đối chiếu.
+>
+> Nguồn hiện trạng đã xác định, sẽ dùng làm bằng chứng khi tiếp tục (chưa đọc chi tiết, chưa rút ra nhận định nào):
+> - Mã nguồn và tài liệu dịch vụ ký: `/Users/aragorn/Work/SmartCA/WORKING/20.Development/40.Code/10.Code/SignService.v2/`
+> - SAM 2.0, audit AVA_VAN.5: `/Users/aragorn/Work/si.lineca.smartca-sam/WORKING/`, `/Users/aragorn/Work/PM_Copilot/NĐ-23/Audit_SAM_2.0_rev-0.10_PP_AVA-VAN.5_va_ke-hoach.md`
+> - Checklist GAP sẵn có: `…/si.lineca.smartca-sam/WORKING/20.Development/60.QA/10.Checklist/Checklist_nang cap ND_23_v1.0.xlsx`, `…/20-Checklist_GAP_QCVN137.xlsx`
+> - Sơ đồ kiến trúc: `/Users/aragorn/Work/.archify/architecture-smartca-20261204-121600/smartca-architecture.html`
+> - Tài liệu kiểm định, hạ tầng: `/Users/aragorn/Work/SmartCA_Doc/WORKING/Tổng hợp/07.Kiểm_định/`
+> - TSA: `/Users/aragorn/Work/TSA/`, `/Users/aragorn/Work/TSA_Doc/`
 
 ## 4. Mốc thời hạn và lộ trình chuyển tiếp
-> ⏳ Chờ điều khoản hiệu lực và điều khoản chuyển tiếp của Nghị định.
+> ⛔ Dừng. Chưa có điều khoản hiệu lực và điều khoản chuyển tiếp.
 
 ## 5. Rủi ro và khuyến nghị ưu tiên
-> ⏳ Chờ mục 2–4. Rủi ro duy nhất đã xác định được lúc này là **rủi ro quy trình**: chưa có văn bản gốc thì mọi đánh giá tác động đều không có căn cứ. Khuyến nghị P0: lấy văn bản gốc trước khi ra bất kỳ quyết định sản phẩm nào.
+> ⛔ Chưa đánh giá rủi ro tuân thủ được. Chỉ nêu các rủi ro về quy trình:
 
-## 6. Câu hỏi cần CTO hoặc đội SmartCA xác nhận
+| Ưu tiên | Rủi ro | Khuyến nghị |
+|---|---|---|
+| P0 | Số hiệu "320/2026" có thể bị ghi sai ngay từ checklist v1.0. Khi đó cả báo cáo này lẫn các hạng mục SAM dựa trên checklist sẽ bám vào một văn bản không tồn tại | Hỏi người lập checklist v1.0 xem lấy số hiệu từ đâu. Xác minh trên vanban.chinhphu.vn hoặc congbao.chinhphu.vn trước khi ra quyết định sản phẩm |
+| P0 | Phiên phân tích chưa có quyền web dù CTO đã đồng ý, nên lần chạy sau sẽ bị chặn lại như lần này | Bật quyền WebSearch/WebFetch trong cấu hình phiên (ngoài "don't ask mode"), hoặc gửi PDF |
 
-**Về văn bản và mục đích**
-1. Anh có số hiệu, ngày ban hành hoặc bản PDF của NĐ 320/2026/NĐ-CP không? Anh biết văn bản này từ đâu (Công báo, công văn của Bộ KH&CN, tin tức)?
-2. Mục đích đánh giá là gì: tuân thủ cho dịch vụ của mình, đánh giá đối thủ, hay chuẩn bị cho một hợp đồng hoặc đấu thầu?
-3. Hạn chót cần kết quả, và ai là người đọc cuối (CTO, ban pháp chế, hay khách hàng)?
+---
 
-**Về SmartCA**
-4. SmartCA là dịch vụ nội bộ của ta hay của đối thủ (ví dụ VNPT SmartCA)? Nếu là đối thủ thì chỉ dùng được thông tin công khai.
-5. Giấy phép hiện có: đơn vị đã được cấp phép cung cấp dịch vụ chứng thực chữ ký số công cộng chưa, và được cấp riêng cho ký số từ xa chưa? Số và hạn giấy phép?
-6. HSM: hãng, model, chứng nhận (FIPS 140-2/3, Common Criteria EAL4+…), triển khai on-prem hay cloud, có DR không?
-7. Ký số từ xa: có kiến trúc SAM/SCAL không, chuẩn nào (EN 419241, CEN/TS 419221…)? Người ký được xác thực bằng gì (OTP, app, sinh trắc)?
-8. eKYC: tự làm hay thuê ngoài? Có đối soát với CSDL quốc gia về dân cư, CCCD gắn chip hoặc VNeID không?
-9. Nhật ký và lưu trữ: log ký lưu bao lâu, có chống sửa không, lưu ở đâu (trong hay ngoài Việt Nam)?
-10. Dữ liệu cá nhân: đã lập hồ sơ đánh giá tác động xử lý dữ liệu cá nhân chưa? Có chuyển dữ liệu ra nước ngoài không?
-11. Hiện đang có nghĩa vụ báo cáo định kỳ nào với cơ quan quản lý (NEAC hoặc Bộ KH&CN), theo mẫu nào?
-12. Quy mô: số thuê bao đang hoạt động, nhóm khách hàng chính (cá nhân, doanh nghiệp, cơ quan nhà nước)? Dùng để ước lượng tác động khi phải định danh lại hoặc cấp lại chứng thư.
+## 6. Câu hỏi còn mở
+
+1. **Nguồn văn bản:** anh hoặc người lập `Checklist_nang cap ND_23_v1.0.xlsx` biết số hiệu NĐ 320/2026 từ đâu (Công báo, công văn của Bộ KH&CN hoặc Bộ Công an, dự thảo, tin tức)? Nếu có PDF thì gửi giúp em. Có thể đây là **dự thảo** hoặc số hiệu bị ghi nhầm không?
+2. **Phạm vi:** nếu chưa xác minh được NĐ 320, anh có muốn em chuyển sang làm GAP SmartCA theo **NĐ 23/2025/NĐ-CP** (cùng NĐ 15/2026 sửa đổi và QCVN 137:2025) không? Bản PDF chính thức của các văn bản này đã có trên máy, nên làm được ngay mà không cần web.
+3. **Quyền web:** anh xác nhận giúp cấu hình phiên đã thật sự cho phép WebSearch/WebFetch chưa. Lần 2 vẫn bị từ chối do "don't ask mode".
+4. **Hạn chót** cần bản báo cáo?
 
 ---
 
 ## Nguồn đã tham khảo
-- Chưa mở được nguồn nào (truy cập web bị chặn trong phiên 10/12/2026).
+- `/Users/aragorn/Work/si.lineca.smartca-sam/WORKING/30.Reference/20.Technical/Phap-ly/Danh_muc_van_ban.md` (danh mục văn bản, cập nhật 28/10/2026; dòng 56 nói về NĐ 320/2026)
+- `/Users/aragorn/Work/PM_Copilot/NĐ-23/References/Danh_muc_van_ban.md` (bản trùng)
+- Chưa mở được nguồn web chính thống nào (bị từ chối quyền trong phiên 10/12/2026, lần 1 và lần 2).
