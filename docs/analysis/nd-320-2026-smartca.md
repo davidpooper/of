@@ -3,8 +3,8 @@
 - **Người phân tích:** Anna (BA Lead)
 - **Người đọc:** CTO
 - **Mục đích:** đánh giá tuân thủ và lập báo cáo GAP cho SmartCA (dịch vụ của mình)
-- **Cập nhật:** 11/12/2026 (lần 4)
-- **Trạng thái:** 🟢 **Bản GAP v2, đã đối chiếu PDF gốc.** Đã đọc toàn văn Điều 1–20 và toàn bộ Phụ lục trên bản PDF chính thức (30 trang). Các trích dẫn pháp lý trong file đều ghi kèm số trang PDF. Phạm vi dừng ở báo cáo phân tích cho tới khi CTO chốt.
+- **Cập nhật:** 13/12/2026 (lần 5)
+- **Trạng thái:** 🟢 **Bản GAP v2.1, đã đối chiếu PDF gốc, đã tra danh mục nền tảng số quốc gia.** Đã đọc toàn văn Điều 1–20 và toàn bộ Phụ lục trên bản PDF chính thức (30 trang). Các trích dẫn pháp lý trong file đều ghi kèm số trang PDF. Ngày 13/12/2026 đã tra web các danh mục nền tảng số (mục "Trạng thái xác minh nguồn", mục 4.1). Phạm vi dừng ở báo cáo phân tích cho tới khi CTO chốt.
 
 ## Kết luận (đọc phần này trước)
 
@@ -16,15 +16,19 @@
    - **khoản 1–5:** điều kiện kết nối. Yêu cầu an ninh mạng **tối thiểu cấp độ 3** ở khoản 1 được viết cho nhóm cơ quan nhà nước, tổ chức cung cấp dịch vụ công và tổ chức phục vụ quản lý nhà nước. Đơn vị có nhu cầu dùng dịch vụ xác thực điện tử thì kết nối **thông qua tổ chức cung cấp dịch vụ xác thực điện tử** (khoản 5).
 
    CTO đã xác nhận (11/12/2026) rằng hệ thống kết nối đang ở cấp độ 3 và hồ sơ kết nối VNeID do VNPT ký với Bộ Công an.
-4. **Các hạn 31/12/2026 và 30/06/2027 có trong văn bản gốc** (khoản 3 Điều 20, PDF tr. 13), nhưng **không áp dụng trực tiếp cho tài khoản SmartCA**: danh sách lĩnh vực ở khoản 9 Điều 40 mới (PDF tr. 12) không có chữ ký số hay dịch vụ tin cậy. Riêng hạn 31/12/2026 dành cho "nền tảng số quốc gia" thì chưa kết luận được: phải tra danh mục do Bộ KH&CN công bố (Điều 35 mới, PDF tr. 11). Đây là câu hỏi mở số 2.
+4. **Các hạn 31/12/2026 và 30/06/2027 có trong văn bản gốc** (khoản 3 Điều 20, PDF tr. 13), nhưng **không áp dụng trực tiếp cho tài khoản SmartCA**: danh sách lĩnh vực ở khoản 9 Điều 40 mới (PDF tr. 12) không có chữ ký số hay dịch vụ tin cậy. Với hạn 31/12/2026 dành cho "nền tảng số quốc gia" (đoạn 2 khoản 3 Điều 20, tr. 13), kết quả tra ngày 13/12/2026 như sau (chi tiết ở mục 4.1):
+   - Danh mục chính thức đang có hiệu lực là **QĐ 1132/QĐ-TTg ngày 24/06/2026** của Thủ tướng Chính phủ (Phó Thủ tướng Hồ Quốc Dũng ký). Đây là danh mục **"nền tảng số dùng chung quốc gia trong các cơ quan thuộc hệ thống chính trị"** (79 nền tảng), không phải danh mục "nền tảng số quốc gia". Theo bản đăng trên luatvietnam, QĐ này bãi bỏ QĐ 2618/QĐ-BKHCN ngày 11/09/2025.
+   - **Không nền tảng nào trong danh mục liên quan tới chữ ký số, ký số từ xa hay dịch vụ tin cậy, và không có SmartCA hay VNPT.** Mục gần nhất là "Nền tảng định danh và xác thực điện tử" của Bộ Công an.
+   - **Chưa tìm thấy** văn bản nào của Bộ KH&CN "công bố các nền tảng số quốc gia do các bộ, ngành, doanh nghiệp triển khai" theo Điều 35 mới (tr. 11).
+   - **Kết luận:** hiện **chưa có căn cứ** để áp hạn 31/12/2026 cho SmartCA, vì SmartCA không có trong danh mục chính thức nào đã tìm được. Kết luận này chưa phải là khẳng định chắc chắn: danh mục theo Điều 35 mới chưa được công bố (hoặc chưa tìm thấy), và chưa đọc được bản gốc PDF của QĐ 1132. Rủi ro này được hạ xuống mức theo dõi (P2-5) và giữ ở câu hỏi mở số 2.
 5. **GAP nghiêm trọng nhất (P0):**
    - **Luồng merchant chuyển nguyên `userInfo`** (thông tin công dân) sang merchant. Hiện có **2 merchant** dùng luồng này. Có nguy cơ trái khoản 7 Điều 18 mới. Câu hỏi đã được đưa vào mục "Câu hỏi chuyển pháp chế"; CTO sẽ tự chuyển.
    - **Tắt kiểm tra chứng chỉ TLS, endpoint `get-transaction` không xác thực, `orgCode` không chặn.** Hệ thống đã được xếp cấp độ 3, nhưng đây vẫn là phát hiện có thể bị nêu khi Bộ Công an kiểm tra định kỳ hoặc đột xuất về an ninh mạng và bảo vệ dữ liệu cá nhân (khoản 13 Điều 34 mới, PDF tr. 10). Nếu bị khai thác, các lỗi này làm lộ dữ liệu công dân.
 6. **Việc cần CTO quyết định:**
    - (a) chuyển mục "Câu hỏi chuyển pháp chế" cho pháp chế;
    - (b) tạm dừng nhận merchant mới cho luồng VNeID trong lúc chờ ý kiến pháp chế;
-   - (c) giao dev sửa T1–T3;
-   - (d) cung cấp bản hồ sơ kết nối và hồ sơ cấp độ để đưa vào tài liệu (L1, O4).
+   - (c) chốt việc mở yêu cầu riêng để dev sửa T1–T3. CTO đã chọn ngày 13/12/2026: T1–T3 sẽ được mở thành yêu cầu riêng sau khi CTO chốt. Báo cáo này không sửa mã;
+   - (d) bản hồ sơ kết nối, hồ sơ cấp độ 3 và Giấy xác nhận XT03: CTO xác nhận ngày 13/12/2026 là **chưa có**, nên L1 và O4 giữ ở dạng GAP về bằng chứng cho tới khi có bản hồ sơ.
 
 ## Trạng thái xác minh nguồn
 
@@ -32,6 +36,11 @@
 |---|---|---|
 | **PDF toàn văn chính thức**, bản tải từ [datafiles.chinhphu.vn](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/320_2026_nd-cp_13082026-signed.signed.pdf), lưu trên máy tại `/Users/aragorn/Downloads/320_2026_nd-cp_13082026-signed.signed.pdf` | **Chính thống** | ✅ **Đã đối chiếu toàn bộ, ngày 11/12/2026.** File 30 trang, là bản scan có chữ ký số của Văn phòng Chính phủ (ký ngày 14/08/2026). Trang 1–14 là thân nghị định (Điều 1–20, chữ ký Phó Thủ tướng Hồ Quốc Dũng ở tr. 14). Trang 15–30 là Phụ lục (Danh mục 1: tr. 16–19; Danh mục 2: tr. 20–30). Em đọc qua ảnh trang vì file không có lớp chữ; trích dẫn trong file này được gõ lại từ ảnh |
 | [vanban.chinhphu.vn docid=219189](https://vanban.chinhphu.vn/?pageid=27160&docid=219189) | Chính thống | Thông tin văn bản (số hiệu, trích yếu, người ký, ngày) khớp với PDF |
+| [QĐ 2279/QĐ-TTg ngày 18/11/2026](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2279_qdttg_18112026_2-signed.signed.pdf) (Đề án Nền tảng số quốc gia về lưu trữ) | **Chính thống** | ✅ Đã đọc tr. 1–3 ngày 13/12/2026. Phần căn cứ (tr. 2) ghi nguyên văn: "Quyết định số 1132/QĐ-TTg ngày 24 tháng 6 năm 2026 của Thủ tướng Chính phủ ban hành Tiêu chí và Danh mục nền tảng số dùng chung quốc gia trong các cơ quan thuộc hệ thống chính trị". Đây là nguồn chính thống xác nhận số hiệu, ngày và tên của QĐ 1132. QĐ 2279 chỉ phê duyệt đề án về lưu trữ, không phải danh mục |
+| [mst.gov.vn, bài ngày 28/06/2026](https://mst.gov.vn/ban-hanh-danh-muc-79-nen-tang-so-dung-chung-quoc-gia-197260628124806314.htm) | **Chính thống** (cổng Bộ KH&CN, dạng tin bài) | ✅ Đã đọc ngày 13/12/2026. QĐ 1132/QĐ-TTg có 79 nền tảng dùng chung quốc gia, chia thành Nhóm A (17 nền tảng) và Nhóm B (62 nền tảng chuyên ngành). Bộ KH&CN được giao hướng dẫn, theo dõi và định kỳ đề xuất điều chỉnh danh mục. Bài không nhắc tới chữ ký số, ký số, dịch vụ tin cậy, CA, VNPT hay SmartCA |
+| [luatvietnam.vn, QĐ 1132/QĐ-TTg](https://luatvietnam.vn/thong-tin/quyet-dinh-1132-qd-ttg-2026-ban-hanh-tieu-chi-danh-muc-nen-tang-so-dung-chung-quoc-gia-438670-d1.html) | Thứ cấp (cơ sở dữ liệu văn bản) | Đọc ngày 13/12/2026. Trích yếu: "Về việc ban hành tiêu chí, danh mục nền tảng số dùng chung quốc gia trong các cơ quan thuộc hệ thống chính trị". Người ký: KT. Thủ tướng, Phó Thủ tướng Hồ Quốc Dũng. Hiệu lực từ ngày ký. Khoản 2 Điều 4 bãi bỏ QĐ 2618/QĐ-BKHCN. Đã đọc nguyên văn Nhóm A, STT 1–10; STT 11–17 và Nhóm B chỉ đọc được qua bản tóm tắt. Không thấy mục nào về ký số hay dịch vụ tin cậy |
+| [VTV](https://vtv.vn/ban-hanh-danh-muc-79-nen-tang-so-dung-chung-quoc-gia-100260626080620797.htm), [Tạp chí Công Thương](https://tapchicongthuong.vn/chinh-thuc-ban-hanh-danh-muc-79-nen-tang-so-dung-chung-quoc-gia-528907.htm), [VOV](https://vov.vn/cong-nghe/danh-muc-nen-tang-so-dung-chung-quoc-gia-trong-co-quan-thuoc-he-thong-chinh-tri-post1309730.vov) | Thứ cấp | Đọc ngày 13/12/2026. Liệt kê đủ 17 tên Nhóm A, khớp với luatvietnam. Nhóm B chỉ có ví dụ. Không có mục nào về ký số |
+| **Nguồn đã thử nhưng không lấy được bản gốc QĐ 1132** | — | ⚠️ (1) vanban.chinhphu.vn: trang tìm kiếm pageid=27160 trả "Không tìm thấy văn bản này"; tìm qua WebSearch cũng không ra docid. (2) datafiles.chinhphu.vn: không tìm thấy file PDF của QĐ 1132 (chỉ thấy QĐ 2279 ở trên). (3) congbao.chinhphu.vn và vbpl.vn: WebSearch không trả kết quả; em chưa truy cập trực tiếp hai trang này. (4) Ngoài QĐ 1132 (danh mục dùng chung), **không tìm thấy văn bản nào của Bộ KH&CN công bố danh mục "nền tảng số quốc gia" theo Điều 35 NĐ 69 mới** sau ngày 28/09/2026 |
 | [expertis.vn](https://expertis.vn/van-ban/nghi-dinh-320-2026-nd-cp-dinh-danh-va-xac-thuc-dien-tu/), [LSVN](https://lsvn.vn/quy-dinh-moi-ve-dinh-danh-va-xac-thuc-dien-tu-a177636.html), [VOV](https://vov.gov.vn/chinh-phu-ban-hanh-quy-dinh-moi-ve-dinh-danh-va-xac-thuc-dien-tu-dtnew-1159394), [KPMG](https://kpmg.com/vn/vi/insights/2026/09/decree-320-on-electronic-identification-and-authentication.html) | Thứ cấp | Bản v1 dùng các nguồn này. Nay chỉ giữ làm tham khảo; mọi trích dẫn đã được thay bằng bản gốc. Các điểm lệch so với v1 ghi ở mục 1.2 |
 
 **Quy ước trong file:**
@@ -118,7 +127,7 @@ Gốc mã nguồn viết tắt: `SS2` = `/Users/aragorn/Work/SmartCA/WORKING/20.
 
 | # | Yêu cầu (mảng ở mục 2) | Hiện trạng | Bằng chứng | GAP |
 |---|---|---|---|---|
-| L1 | Kết nối theo đúng trình tự ở khoản 2–5 Điều 18 mới (tr. 7–8) (mảng 6) | SmartCA gọi AgentGW của Bộ Công an với mã `code=VNPT-SMARTCA`, đường dẫn `/api/tcdn/...`. **Hồ sơ kết nối VNeID do VNPT ký với Bộ Công an** | CTO xác nhận 11/12/2026; `SS2/.archify/sequence-vneid-merchant-20261126-084512/candidate.json` (bước "POST init"); `SS2/SignService.Core.VNeID.Api/Controllers/UserController.cs:367` | **Còn GAP về bằng chứng:** chưa có bản hồ sơ trong tài liệu dự án. Vì vậy chưa xác định được (a) kết nối theo khoản 2 (đề nghị kết nối) hay khoản 5 (qua tổ chức cung cấp dịch vụ xác thực điện tử), và (b) VNPT có Giấy xác nhận dịch vụ xác thực điện tử theo Mẫu XT03 hay không. NĐ 320 không có điều khoản chuyển tiếp, nên cần pháp chế xác định hồ sơ ký trước 28/09/2026 có phải bổ sung hay không (PC-2) |
+| L1 | Kết nối theo đúng trình tự ở khoản 2–5 Điều 18 mới (tr. 7–8) (mảng 6) | SmartCA gọi AgentGW của Bộ Công an với mã `code=VNPT-SMARTCA`, đường dẫn `/api/tcdn/...`. **Hồ sơ kết nối VNeID do VNPT ký với Bộ Công an** | CTO xác nhận 11/12/2026; `SS2/.archify/sequence-vneid-merchant-20261126-084512/candidate.json` (bước "POST init"); `SS2/SignService.Core.VNeID.Api/Controllers/UserController.cs:367` | **Còn GAP về bằng chứng:** chưa có bản hồ sơ trong tài liệu dự án (CTO xác nhận ngày 13/12/2026 là chưa có bản hồ sơ kết nối và Giấy xác nhận XT03). Vì vậy chưa xác định được (a) kết nối theo khoản 2 (đề nghị kết nối) hay khoản 5 (qua tổ chức cung cấp dịch vụ xác thực điện tử), và (b) VNPT có Giấy xác nhận dịch vụ xác thực điện tử theo Mẫu XT03 hay không. NĐ 320 không có điều khoản chuyển tiếp, nên cần pháp chế xác định hồ sơ ký trước 28/09/2026 có phải bổ sung hay không (PC-2) |
 | L2 | Không chia sẻ tiếp thông tin đã xác thực, khoản 7 Điều 18 mới (tr. 8) (mảng 5) | SmartCA đóng vai trung gian cho **2 merchant** đang dùng luồng VNeID (CTO xác nhận 11/12/2026). Merchant đăng ký, khởi tạo giao dịch, rồi lấy kết quả. `userInfo` (JWS chứa thông tin công dân) được trả nguyên văn cho merchant | `SS2/.archify/sequence-vneid-merchant-.../candidate.json` (bước get-transaction: "Pass-through… body byte-for-byte từ AgentGW"; "thông tin công dân nằm trong userInfo"), `SS2/SignService.Core.VNeID.Api/Controllers/MerchantController.cs` | **GAP lớn.** Ngoại lệ của khoản 7 là "chủ thể dữ liệu" yêu cầu, tức công dân, không phải merchant. Cần pháp chế cho ý kiến (PC-1). Vì chỉ có 2 merchant nên phạm vi ảnh hưởng khoanh vùng được: có thể rà từng hợp đồng và từng luồng dữ liệu |
 | L3 | Có sự đồng ý của chủ thể, khoản 6 Điều 8 mới (tr. 3) (mảng 5) | Công dân xác nhận chia sẻ trên VNeID. SmartCA lưu file "GiayXacNhanThongTinDuocChiaSeTuVNeID.pdf" khi cấp chứng thư | `candidate.json` (bước "3. Công dân xác nhận chia sẻ"), `SS2/SignHub.CA/Api/CredentialApi.cs:80` | Luồng cấp chứng thư đạt. Luồng merchant: sự đồng ý được ghi nhận ở VNeID, nhưng chưa rõ nội dung đồng ý có nêu tên merchant là bên nhận cuối cùng không. [Giả định] VNeID hiển thị tên merchant. Câu này liên quan trực tiếp tới PC-1 |
 | L4 | Danh mục văn bản pháp lý nội bộ đúng | Danh mục ghi NĐ 320 là "không tìm thấy" | `SAM/30.Reference/20.Technical/Phap-ly/Danh_muc_van_ban.md:56` | Cần sửa dòng này và lưu bản PDF chính thức vào `Phap-ly/`. Em không sửa vì nằm ngoài worktree |
@@ -141,7 +150,7 @@ Gốc mã nguồn viết tắt: `SS2` = `/Users/aragorn/Work/SmartCA/WORKING/20.
 | O1 | Lưu và cung cấp lịch sử khai thác (thông tin, giấy tờ, mục đích, số lượt, thời gian, đối tượng), khoản 6 Điều 18 mới (tr. 8) (mảng 4) | Mỗi giao dịch có `merchantId`, `merchantName`, `createdDate`, `ActionLogs`, `getInfo_*` | `VNeIDTransaction.cs:16-51, 67-79` | Thiếu trường **mục đích khai thác**. Chưa có cơ chế cung cấp lịch sử cho Cơ quan quản lý. Chưa có chính sách thời gian lưu |
 | O2 | Không lưu dư thừa dữ liệu cá nhân, khoản 4 Điều 4 mới (tr. 1) (mảng 5) | `getInfo_UserInfo` (JWS chứa thông tin công dân) được lưu trong MongoDB | `VNeIDTransaction.cs:45`; `candidate.json` (bước "lưu getInfo_UserInfo") | Cần quyết định thời gian lưu, cách mã hóa và xóa. Cần đối chiếu thêm Luật 91/2025 và NĐ 356/2025 (đã có trong `SAM/30.Reference/20.Technical/Phap-ly/`) |
 | O3 | Callback tới merchant đáng tin cậy | Lỗi gọi merchant chỉ được ghi log, không thử lại | `candidate.json` (bước callback: "chỉ được ghi log, không retry") | GAP nhỏ, chủ yếu về chất lượng dịch vụ |
-| O4 | Hồ sơ an ninh mạng cấp độ 3 cho hệ thống kết nối, khoản 1–2 Điều 18 mới (tr. 7) | **Hệ thống kết nối đã ở cấp độ 3** | CTO xác nhận 11/12/2026. Thư mục kiểm định: `/Users/aragorn/Work/SmartCA_Doc/WORKING/Tổng hợp/07.Kiểm_định/` | **Còn GAP về bằng chứng:** chưa có bản hồ sơ cấp độ trong tài liệu dự án, nên chưa xác nhận được `VNeID.Api` có nằm trong phạm vi hệ thống đã được xếp cấp độ 3 hay không |
+| O4 | Hồ sơ an ninh mạng cấp độ 3 cho hệ thống kết nối, khoản 1–2 Điều 18 mới (tr. 7) | **Hệ thống kết nối đã ở cấp độ 3** | CTO xác nhận 11/12/2026. Thư mục kiểm định: `/Users/aragorn/Work/SmartCA_Doc/WORKING/Tổng hợp/07.Kiểm_định/` | **Còn GAP về bằng chứng:** chưa có bản hồ sơ cấp độ trong tài liệu dự án (CTO xác nhận ngày 13/12/2026 là chưa có), nên chưa xác nhận được `VNeID.Api` có nằm trong phạm vi hệ thống đã được xếp cấp độ 3 hay không |
 
 ### 3.4 Khách hàng
 
@@ -160,17 +169,27 @@ Gốc mã nguồn viết tắt: `SS2` = `/Users/aragorn/Work/SmartCA/WORKING/20.
 | 13/08/2026 | Ban hành | tr. 1 | — |
 | **28/09/2026** | **Có hiệu lực** | Đoạn 1 khoản 3 Điều 20, tr. 13 | **Có. Phải tuân thủ ngay.** |
 | Kết nối đã có trước 28/09/2026 | **Không có điều khoản chuyển tiếp.** Điều 20 chỉ có chuyển tiếp cho nền tảng số quốc gia và tài khoản giao dịch điện tử (hai dòng dưới) | Điều 20, tr. 12–14 | Có. Kết nối VNeID hiện tại phải đáp ứng Điều 18 mới từ 28/09/2026. Việc có phải bổ sung hồ sơ hay không: chờ pháp chế (PC-2) |
-| **31/12/2026** (a) | "Các nền tảng số quốc gia phải tích hợp việc sử dụng tài khoản định danh điện tử trong xác thực, đăng nhập, thực hiện các giao dịch…" | Đoạn 2 khoản 3 Điều 20, tr. 13 | **Chưa xác định.** Chỉ áp dụng nếu SmartCA có trong danh mục nền tảng số quốc gia do Bộ KH&CN công bố (Điều 35 mới, tr. 11). NĐ 320 không có danh mục này. Còn 20 ngày, nên phải tra ngay (câu hỏi mở 2) |
+| **31/12/2026** (a) | "Các nền tảng số quốc gia phải tích hợp việc sử dụng tài khoản định danh điện tử trong xác thực, đăng nhập, thực hiện các giao dịch…" | Đoạn 2 khoản 3 Điều 20, tr. 13 | **Hiện chưa có căn cứ để áp dụng** (đã tra ngày 13/12/2026, xem 4.1). SmartCA không có trong danh mục chính thức đang hiệu lực (QĐ 1132/QĐ-TTg, danh mục nền tảng số dùng chung quốc gia). Chưa tìm thấy danh mục "nền tảng số quốc gia" do Bộ KH&CN công bố theo Điều 35 mới (tr. 11). Cần theo dõi (P2-5, câu hỏi mở 2) |
 | **31/12/2026** (b) | Tài khoản giao dịch điện tử theo khoản 9 Điều 40 (trừ lĩnh vực ngân hàng) đã tạo trước 28/09/2026 phải được liên kết, xác thực với tài khoản định danh điện tử | Đoạn 3 khoản 3 Điều 20, tr. 13; khoản 9 Điều 40 mới, tr. 12 | **Không áp dụng trực tiếp:** chữ ký số và dịch vụ tin cậy không có trong danh sách lĩnh vực ở khoản 9. Gián tiếp: nếu merchant thuộc lĩnh vực trong danh sách (ví dụ chứng khoán, hóa đơn điện tử) thì merchant có nghĩa vụ riêng. Cần theo dõi danh mục do các bộ ban hành theo khoản 10 Điều 40 (tr. 12) |
 | **30/06/2027** | Tài khoản giao dịch điện tử theo khoản 9 Điều 40 thuộc lĩnh vực ngân hàng, đã tạo trước 28/09/2026, phải được liên kết, xác thực | Đoạn 4 khoản 3 Điều 20, tr. 13 | **Không áp dụng:** SmartCA không phải tài khoản ngân hàng |
 
-**Lộ trình đề xuất** (tính từ khi CTO duyệt bản v2):
+### 4.1 Kết quả tra danh mục nền tảng số (13/12/2026)
+
+| Câu hỏi | Kết quả | Nguồn |
+|---|---|---|
+| (a) Văn bản danh mục đang có hiệu lực | **QĐ 1132/QĐ-TTg ngày 24/06/2026** của Thủ tướng Chính phủ (KT. Thủ tướng, Phó Thủ tướng Hồ Quốc Dũng ký), "ban hành Tiêu chí và Danh mục nền tảng số dùng chung quốc gia trong các cơ quan thuộc hệ thống chính trị". Có hiệu lực từ ngày ký. Danh mục có 79 nền tảng: Nhóm A gồm 17 nền tảng dùng chung cho nhiều ngành, Nhóm B gồm 62 nền tảng chuyên ngành. QĐ này bãi bỏ QĐ 2618/QĐ-BKHCN ngày 11/09/2025 ("Danh mục và kế hoạch triển khai nền tảng số quốc gia, nền tảng số dùng chung của ngành, lĩnh vực, vùng"). **Chưa lấy được bản PDF gốc:** số hiệu, ngày và tên được xác nhận qua QĐ 2279/QĐ-TTg (chính thống) và cổng Bộ KH&CN; nội dung danh mục và điều khoản bãi bỏ mới đọc qua luatvietnam | QĐ 2279/QĐ-TTg tr. 2; mst.gov.vn 28/06/2026; luatvietnam |
+| Phân biệt khái niệm | QĐ 1132 dùng khái niệm **"nền tảng số dùng chung quốc gia"**, phạm vi **trong các cơ quan thuộc hệ thống chính trị**. Còn NĐ 320 dùng **"nền tảng số quốc gia"** (đoạn 2 khoản 3 Điều 20, tr. 13), và Điều 35 mới (tr. 11) giao Bộ KH&CN "công bố các nền tảng số quốc gia do các bộ, ngành, **doanh nghiệp** triển khai". Hai khái niệm này không trùng nhau trên câu chữ. QĐ 2618 cũ có gộp "nền tảng số quốc gia" nhưng đã bị bãi bỏ. Ngoài QĐ 1132, **chưa tìm thấy** văn bản nào của Bộ KH&CN công bố danh mục "nền tảng số quốc gia" theo Điều 35 mới | PDF NĐ 320 tr. 11, 13; các nguồn trên |
+| (b) SmartCA hoặc ký số của VNPT có trong danh mục không | **Không.** Nhóm A (17 nền tảng, đọc đủ tên) không có mục nào về chữ ký số, ký số từ xa, chứng thực chữ ký số hay dịch vụ tin cậy, và không có VNPT. Mục gần nhất là STT 3 "Nền tảng định danh và xác thực điện tử" (Bộ Công an), là nền tảng định danh, không phải ký số. Nhóm B chỉ đọc được qua bản tóm tắt và tin bài, không thấy mục nào về ký số. Mọi nền tảng được nêu đều do bộ, ngành chủ quản | mst.gov.vn; luatvietnam; VTV; Tạp chí Công Thương |
+| (c) Hạn 31/12/2026 có áp dụng cho SmartCA không | **Hiện chưa có căn cứ để áp dụng.** SmartCA không có trong danh mục chính thức nào đã tìm được. Mức chắc chắn **chưa tuyệt đối**, vì ba lý do: (1) Bộ KH&CN chưa công bố (hoặc em chưa tìm thấy) danh mục theo Điều 35 mới; (2) chưa đọc được nguyên văn Nhóm B trên bản gốc; (3) chưa có ý kiến pháp chế về việc "nền tảng số quốc gia" ở Điều 20 có được hiểu theo danh mục QĐ 1132 hay không (PC-5). Không cần huy động làm gấp trước 31/12/2026, nhưng phải theo dõi (P2-5) | Tổng hợp |
+
+### 4.2 Lộ trình đề xuất
+
+Tính từ khi CTO duyệt bản v2.1:
 - **Tuần 1:**
-  - CTO chuyển mục "Câu hỏi chuyển pháp chế";
+  - CTO chuyển mục "Câu hỏi chuyển pháp chế" (gồm PC-5 mới);
   - tạm dừng nhận merchant mới cho luồng VNeID;
-  - dev sửa T1, T2, T3;
-  - tra danh mục nền tảng số quốc gia để chốt hạn 31/12/2026;
-  - đưa bản hồ sơ kết nối và hồ sơ cấp độ 3 vào tài liệu (L1, O4).
+  - CTO chốt rồi mở yêu cầu riêng để dev sửa T1, T2, T3 (theo lựa chọn của CTO ngày 13/12/2026; yêu cầu #2 không sửa mã);
+  - tìm và lưu bản hồ sơ kết nối, hồ sơ cấp độ 3, Giấy xác nhận XT03 vào tài liệu (L1, O4). CTO xác nhận ngày 13/12/2026 là chưa có các bản này.
 - **Tuần 2–4:**
   - thêm trường mục đích và quy trình cung cấp lịch sử khai thác (O1);
   - quy định thời gian lưu `userInfo` (O2);
@@ -178,7 +197,9 @@ Gốc mã nguồn viết tắt: `SS2` = `/Users/aragorn/Work/SmartCA/WORKING/20.
   - sửa danh mục văn bản nội bộ (L4).
 - **Sau khi có ý kiến pháp chế:**
   - điều chỉnh luồng merchant (L2, L3);
-  - bổ sung hồ sơ kết nối nếu cần (PC-2).
+  - bổ sung hồ sơ kết nối nếu cần (PC-2);
+  - nếu pháp chế cho rằng SmartCA thuộc diện "nền tảng số quốc gia" (PC-5), lập kế hoạch tích hợp tài khoản định danh điện tử.
+- **Định kỳ hằng tháng:** theo dõi Bộ KH&CN công bố danh mục nền tảng số quốc gia theo Điều 35 mới, và các điều chỉnh của QĐ 1132/QĐ-TTg (P2-5).
 - **Quý 1/2027:**
   - kiểm tra lại trạng thái tài khoản (T5);
   - kiểm tra mức tài khoản (T4);
@@ -193,15 +214,16 @@ Gốc mã nguồn viết tắt: `SS2` = `/Users/aragorn/Work/SmartCA/WORKING/20.
 |---|---|---|---|
 | ~~P0-1~~ **Đã đóng** | Phân tích dựa trên nguồn thứ cấp và thiếu Điều 15–20 | **Đã xong ngày 11/12/2026:** đối chiếu toàn văn với PDF gốc tại `/Users/aragorn/Downloads/320_2026_nd-cp_13082026-signed.signed.pdf` (30 trang, tr. 1–14 là thân, tr. 15–30 là Phụ lục). Các điểm lệch đã sửa theo mục 1.2. Kết quả: không có nghĩa vụ báo cáo mới, không có điều xử phạt, không có chuyển tiếp cho kết nối đã có, các hạn 31/12/2026 và 30/06/2027 không áp dụng trực tiếp cho tài khoản SmartCA | Mọi mục |
 | **P0-2** | Luồng merchant chuyển nguyên thông tin công dân cho **2 merchant**. Có thể trái khoản 7 Điều 18 mới (tr. 8), vì ngoại lệ chỉ dành cho "chủ thể dữ liệu" yêu cầu. Mỗi giao dịch của 2 merchant này đều chuyển `userInfo` nguyên văn. Lỗi T3 còn cho phép merchant đọc chéo giao dịch của nhau. Hậu quả có thể gồm: bị phát hiện khi kiểm tra (khoản 13 Điều 34 mới, tr. 10); bị khóa tài khoản tổ chức nếu bị coi là vi phạm thỏa thuận sử dụng (điểm b khoản 2 Điều 15 mới, tr. 6–7); dừng kết nối | CTO chuyển PC-1 cho pháp chế. Trong lúc chờ: tạm dừng nhận merchant mới; rà 2 hợp đồng (C1); đánh giá phương án chỉ trả cho merchant các trường dữ liệu tối thiểu. Với chỉ 2 merchant, phương án nào cũng làm được trong vài tuần | L2, L3, C1, T3 |
-| **P0-3** | Hệ thống ở cấp độ 3 nhưng mã nguồn còn tắt kiểm tra TLS, có endpoint không xác thực và không chặn khi lệch `orgCode`. Đây sẽ là phát hiện khi kiểm tra định kỳ hoặc đột xuất (khoản 13 Điều 34 mới, tr. 10). Nếu bị khai thác thì lộ dữ liệu công dân | Giao dev sửa T1, T2, T3 trong tuần 1. Sau khi sửa, cập nhật `AUDIT_REPORT.md` | T1, T2, T3 |
+| **P0-3** | Hệ thống ở cấp độ 3 nhưng mã nguồn còn tắt kiểm tra TLS, có endpoint không xác thực và không chặn khi lệch `orgCode`. Đây sẽ là phát hiện khi kiểm tra định kỳ hoặc đột xuất (khoản 13 Điều 34 mới, tr. 10). Nếu bị khai thác thì lộ dữ liệu công dân | **CTO đã chọn (13/12/2026):** T1, T2, T3 sẽ được mở thành **yêu cầu riêng** sau khi CTO chốt; yêu cầu #2 không sửa mã. Đề nghị mở trong tuần 1. Sau khi sửa, cập nhật `AUDIT_REPORT.md` | T1, T2, T3 |
 | P1-1 | Thiếu trường mục đích và cơ chế cung cấp lịch sử khai thác (khoản 6 Điều 18 mới, tr. 8) | Bổ sung theo đủ 6 thành phần của khoản 6 | O1 |
 | P1-2 | Lưu `userInfo` không có thời hạn | Ban hành chính sách lưu và xóa; đối chiếu thêm Luật 91/2025 | O2 |
-| P1-3 | Chưa rõ SmartCA có phải "nền tảng số quốc gia" không. Nếu phải, hạn là 31/12/2026 (đoạn 2 khoản 3 Điều 20, tr. 13), chỉ còn 20 ngày | Tra danh mục do Bộ KH&CN công bố trong tuần 1 | Mục 4 |
-| P1-4 | Chưa có bản hồ sơ kết nối và hồ sơ cấp độ 3 trong tài liệu; chưa rõ kết nối theo khoản 2 hay khoản 5 Điều 18 mới; NĐ 320 không có chuyển tiếp | Lưu bản hồ sơ vào tài liệu dự án; pháp chế trả lời PC-2 | L1, O4 |
+| ~~P1-3~~ **Đã hạ xuống P2-5** | Chưa rõ SmartCA có phải "nền tảng số quốc gia" không (hạn 31/12/2026, đoạn 2 khoản 3 Điều 20, tr. 13) | **Đã tra ngày 13/12/2026** (mục 4.1): SmartCA không có trong danh mục chính thức đang hiệu lực (QĐ 1132/QĐ-TTg). Phần còn lại chuyển sang P2-5 | Mục 4.1 |
+| P1-4 | **Chưa có** bản hồ sơ kết nối, hồ sơ cấp độ 3 và Giấy xác nhận XT03 (CTO xác nhận 13/12/2026). Vì vậy chưa rõ kết nối theo khoản 2 hay khoản 5 Điều 18 mới, trong khi NĐ 320 không có chuyển tiếp. Nếu Bộ Công an kiểm tra (khoản 13 Điều 34 mới, tr. 10), SmartCA chưa có sẵn bằng chứng nội bộ | L1 và O4 giữ ở dạng GAP về bằng chứng. Đề nghị CTO giao người đầu mối xin bản sao từ VNPT và lưu vào tài liệu dự án; pháp chế trả lời PC-2 | L1, O4 |
 | P2-1 | Bằng chứng eKYC hết giá trị khi tài khoản VNeID bị tự động khóa (khoản 1 Điều 15 mới, tr. 6) | Quyết định có kiểm tra lại trạng thái hay không | T5 |
 | P2-2 | Cơ hội: khách nước ngoài và tổ chức có tài khoản định danh (Điều 7 mới, tr. 2) | Giao PM đánh giá thị trường | T6, C3 |
 | P2-3 | Danh mục văn bản nội bộ đang ghi sai | Sửa dòng 56 của danh mục; lưu PDF chính thức vào `Phap-ly/` | L4 |
 | P2-4 | Bộ KH&CN có thể đưa giao dịch chữ ký số hoặc dịch vụ tin cậy vào danh mục bắt buộc liên kết (khoản 10 Điều 40 mới, tr. 12) | Theo dõi văn bản của Bộ KH&CN | Mục 4 |
+| P2-5 | Kết luận "hạn 31/12/2026 chưa áp dụng cho SmartCA" chưa tuyệt đối: Bộ KH&CN chưa công bố (hoặc chưa tìm thấy) danh mục "nền tảng số quốc gia" theo Điều 35 mới (tr. 11); chưa đọc được bản gốc PDF của QĐ 1132/QĐ-TTg; chưa có ý kiến pháp chế về cách hiểu khái niệm | Lưu bản gốc QĐ 1132 vào `Phap-ly/` khi tải được và đọc nguyên văn Nhóm B; pháp chế trả lời PC-5; theo dõi hằng tháng các công bố của Bộ KH&CN | Mục 4.1 |
 
 ---
 
@@ -213,11 +235,12 @@ CTO sẽ tự chuyển các câu dưới đây; báo cáo này không ghi nhận
 - **PC-2 (Điều 18 mới, tr. 7–8; Điều 20, tr. 12–14):** NĐ 320 không có điều khoản chuyển tiếp. Hồ sơ kết nối VNeID mà VNPT ký với Bộ Công an trước 28/09/2026 có phải bổ sung theo khoản 2 (văn bản nêu phạm vi, mục đích, tài liệu chứng minh cấp độ 3) hoặc theo phương án ở khoản 5 không?
 - **PC-3 (khoản 6 Điều 18 mới, tr. 8):** "Mục đích khai thác" phải ghi ở mức nào (theo từng giao dịch hay theo từng loại dịch vụ)? Lịch sử khai thác được cung cấp theo hình thức nào và với tần suất nào?
 - **PC-4 (khoản 2, 3 Điều 7 mới, tr. 2):** tài khoản định danh của người nước ngoài và tổ chức được cấp "không phân biệt theo mức độ". Loại tài khoản này có đáp ứng yêu cầu định danh mức 02 khi cấp chứng thư theo NĐ 23/2025 không?
+- **PC-5 (đoạn 2 khoản 3 Điều 20, tr. 13; Điều 35 mới, tr. 11):** hạn 31/12/2026 áp cho "các nền tảng số quốc gia". Hiện danh mục chính thức đang hiệu lực là QĐ 1132/QĐ-TTg ngày 24/06/2026, nhưng QĐ này dùng khái niệm "nền tảng số dùng chung quốc gia trong các cơ quan thuộc hệ thống chính trị", và SmartCA không có trong đó. Khi Bộ KH&CN chưa công bố danh mục theo Điều 35 mới, có thể kết luận SmartCA không thuộc diện phải tích hợp tài khoản định danh điện tử trước 31/12/2026 không?
 
 ## 7. Câu hỏi còn mở (cho CTO)
 
-1. **Bản hồ sơ:** anh cho em biết nơi lưu (hoặc người giữ) bản hồ sơ kết nối VNeID VNPT–Bộ Công an và hồ sơ cấp độ 3, để đưa vào tài liệu dự án và đóng bằng chứng cho L1, O4. Kèm theo đó: VNPT có Giấy xác nhận đủ điều kiện kinh doanh dịch vụ xác thực điện tử (Mẫu XT03) không?
-2. **Nền tảng số quốc gia:** SmartCA (hoặc nền tảng ký số của VNPT) có nằm trong danh mục nền tảng số quốc gia do Bộ KH&CN công bố không? Nếu có, hạn 31/12/2026 áp dụng (P1-3). Nếu anh cho phép, em sẽ tra trên web.
+1. **Bản hồ sơ:** CTO trả lời ngày 13/12/2026 là **chưa có** bản hồ sơ kết nối VNeID VNPT–Bộ Công an, hồ sơ cấp độ 3 và Giấy xác nhận XT03. Câu hỏi còn lại: ai sẽ là đầu mối xin bản sao từ VNPT, để đóng bằng chứng cho L1, O4 (P1-4)?
+2. **Nền tảng số quốc gia (đã tra, còn phần theo dõi):** đã tra ngày 13/12/2026 (mục 4.1). SmartCA không có trong danh mục chính thức đang hiệu lực (QĐ 1132/QĐ-TTg). Câu hỏi còn lại: anh có tải được bản PDF gốc QĐ 1132 (vanban.chinhphu.vn hoặc Công báo) để em đọc nguyên văn Nhóm B không? Phần cách hiểu khái niệm đã chuyển pháp chế (PC-5), phần theo dõi ở P2-5.
 
 ---
 
@@ -227,6 +250,12 @@ CTO sẽ tự chuyển các câu dưới đây; báo cáo này không ghi nhận
 - `/Users/aragorn/Downloads/320_2026_nd-cp_13082026-signed.signed.pdf`: toàn văn chính thức, bản tải từ https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/320_2026_nd-cp_13082026-signed.signed.pdf (đã đối chiếu toàn bộ 30 trang)
 - https://vanban.chinhphu.vn/?pageid=27160&docid=219189 (thông tin văn bản)
 
+**Danh mục nền tảng số (tra ngày 13/12/2026)**
+- https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2279_qdttg_18112026_2-signed.signed.pdf (QĐ 2279/QĐ-TTg; tr. 2 dẫn chiếu QĐ 1132/QĐ-TTg)
+- https://mst.gov.vn/ban-hanh-danh-muc-79-nen-tang-so-dung-chung-quoc-gia-197260628124806314.htm (cổng Bộ KH&CN)
+- https://luatvietnam.vn/thong-tin/quyet-dinh-1132-qd-ttg-2026-ban-hanh-tieu-chi-danh-muc-nen-tang-so-dung-chung-quoc-gia-438670-d1.html (thứ cấp)
+- https://vtv.vn/ban-hanh-danh-muc-79-nen-tang-so-dung-chung-quoc-gia-100260626080620797.htm, https://tapchicongthuong.vn/chinh-thuc-ban-hanh-danh-muc-79-nen-tang-so-dung-chung-quoc-gia-528907.htm, https://vov.vn/cong-nghe/danh-muc-nen-tang-so-dung-chung-quoc-gia-trong-co-quan-thuoc-he-thong-chinh-tri-post1309730.vov (thứ cấp)
+
 **Thứ cấp (chỉ để tham khảo, đã thay bằng bản gốc)**
 - https://expertis.vn/van-ban/nghi-dinh-320-2026-nd-cp-dinh-danh-va-xac-thuc-dien-tu/
 - https://lsvn.vn/quy-dinh-moi-ve-dinh-danh-va-xac-thuc-dien-tu-a177636.html
@@ -235,6 +264,7 @@ CTO sẽ tự chuyển các câu dưới đây; báo cáo này không ghi nhận
 
 **Thông tin CTO cung cấp**
 - 11/12/2026: hệ thống kết nối ở cấp độ 3; hồ sơ kết nối VNeID do VNPT ký với Bộ Công an; hiện có 2 merchant dùng luồng VNeID; câu hỏi về luồng merchant để CTO tự chuyển pháp chế.
+- 13/12/2026: duyệt GAP v2; giao tra danh mục nền tảng số quốc gia; chưa có bản hồ sơ kết nối, hồ sơ cấp độ 3 và Giấy xác nhận XT03 (L1, O4 giữ GAP về bằng chứng); T1–T3 mở thành yêu cầu riêng sau khi CTO chốt.
 
 **Nội bộ**
 - `SS2/SignService.Core.VNeID.Api/` (controller, business, `AUDIT_REPORT.md`)
